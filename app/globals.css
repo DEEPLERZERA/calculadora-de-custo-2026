@@ -1,26 +1,443 @@
 @import "tailwindcss";
 
+/* ══════════════════════════════════════════════════════════════════════
+   DARK THEME — FORCED
+   ══════════════════════════════════════════════════════════════════════ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #080c18;
+  --foreground: #e2e8f0;
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-background: #080c18;
+  --color-foreground: #e2e8f0;
+  --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Force dark on everything */
+html, body {
+  background: #080c18 !important;
+  color: #e2e8f0;
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   ANIMATED BACKGROUND — Deep space gradient + aurora
+   ══════════════════════════════════════════════════════════════════════ */
+
+.bg-animated {
+  background: 
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(59, 130, 246, 0.12), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 50%, rgba(6, 182, 212, 0.08), transparent),
+    radial-gradient(ellipse 60% 40% at 20% 80%, rgba(139, 92, 246, 0.06), transparent),
+    linear-gradient(135deg, #080c18 0%, #0f172a 20%, #0c1425 40%, #111827 60%, #0f172a 80%, #080c18 100%) !important;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 400% 400%;
+  animation: gradientShift 20s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 0%, 0% 0%, 0% 0%, 0% 50%; }
+  25% { background-position: 0% 0%, 0% 0%, 0% 0%, 50% 0%; }
+  50% { background-position: 0% 0%, 0% 0%, 0% 0%, 100% 50%; }
+  75% { background-position: 0% 0%, 0% 0%, 0% 0%, 50% 100%; }
+  100% { background-position: 0% 0%, 0% 0%, 0% 0%, 0% 50%; }
+}
+
+/* Dot grid overlay */
+.bg-dots {
+  background-image: radial-gradient(rgba(100, 116, 139, 0.15) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   AURORA PARTICLES — floating light orbs
+   ══════════════════════════════════════════════════════════════════════ */
+
+@keyframes aurora-drift {
+  0%, 100% { 
+    transform: translate(0, 0) scale(1);
+    opacity: 0.4;
+  }
+  25% {
+    transform: translate(30px, -20px) scale(1.1);
+    opacity: 0.6;
+  }
+  50% { 
+    transform: translate(-20px, -40px) scale(0.9);
+    opacity: 0.3;
+  }
+  75% {
+    transform: translate(-30px, 10px) scale(1.05);
+    opacity: 0.5;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes aurora-drift-2 {
+  0%, 100% { 
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    opacity: 0.3;
+  }
+  33% {
+    transform: translate(-40px, -30px) scale(1.15) rotate(120deg);
+    opacity: 0.5;
+  }
+  66% { 
+    transform: translate(20px, -50px) scale(0.85) rotate(240deg);
+    opacity: 0.35;
+  }
+}
+
+.aurora-orb-1 {
+  animation: aurora-drift 12s ease-in-out infinite;
+}
+
+.aurora-orb-2 {
+  animation: aurora-drift-2 16s ease-in-out infinite;
+}
+
+.aurora-orb-3 {
+  animation: aurora-drift 20s ease-in-out infinite reverse;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   GLASSMORPHISM CARD
+   ══════════════════════════════════════════════════════════════════════ */
+
+.glass-card {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(24px) saturate(1.2);
+  -webkit-backdrop-filter: blur(24px) saturate(1.2);
+  border: 1px solid rgba(71, 85, 105, 0.25);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.02),
+    0 4px 6px -1px rgba(0, 0, 0, 0.4),
+    0 20px 40px -8px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.03);
+  transition: box-shadow 0.5s ease, border-color 0.5s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(71, 85, 105, 0.4);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 8px 12px -2px rgba(0, 0, 0, 0.5),
+    0 25px 50px -10px rgba(0, 0, 0, 0.4),
+    0 0 60px rgba(59, 130, 246, 0.06),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   INPUT FIELDS — warm yellow tint
+   ══════════════════════════════════════════════════════════════════════ */
+
+.input-field {
+  background: rgba(253, 250, 230, 0.04);
+  border: 1px solid rgba(234, 179, 8, 0.2);
+  color: #fef3c7;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.input-field:hover {
+  background: rgba(253, 250, 230, 0.06);
+  border-color: rgba(234, 179, 8, 0.35);
+}
+
+.input-field:focus {
+  background: rgba(253, 250, 230, 0.08);
+  border-color: rgba(234, 179, 8, 0.5);
+  box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.08), 0 0 25px rgba(234, 179, 8, 0.04);
+  outline: none;
+}
+
+.input-field::placeholder {
+  color: rgba(234, 179, 8, 0.25);
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   OUTPUT FIELDS — green glow
+   ══════════════════════════════════════════════════════════════════════ */
+
+.output-field {
+  background: rgba(16, 185, 129, 0.06);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  color: #a7f3d0;
+  font-weight: 600;
+  transition: all 0.4s ease;
+}
+
+/* Profit */
+.output-profit {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #6ee7b7;
+  font-weight: 700;
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.08);
+  transition: all 0.4s ease;
+}
+
+/* Loss */
+.output-loss {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+  font-weight: 700;
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.08);
+  transition: all 0.4s ease;
+}
+
+/* Neutral */
+.output-neutral {
+  background: rgba(148, 163, 184, 0.06);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: #94a3b8;
+  font-weight: 700;
+  transition: all 0.4s ease;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   GLOW EFFECTS
+   ══════════════════════════════════════════════════════════════════════ */
+
+.glow-blue {
+  box-shadow: 0 0 60px rgba(59, 130, 246, 0.08), 0 0 120px rgba(6, 182, 212, 0.04);
+}
+
+.glow-emerald {
+  box-shadow: 0 0 40px rgba(16, 185, 129, 0.08);
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   LABELS
+   ══════════════════════════════════════════════════════════════════════ */
+
+.field-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.375rem;
+}
+
+.label-input {
+  color: #fbbf24;
+}
+
+.label-output {
+  color: #34d399;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   ANIMATIONS — MORE LIFE!
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* Icon pulse glow */
+@keyframes pulse-glow {
+  0%, 100% { 
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.25), 0 0 30px rgba(6, 182, 212, 0.08);
+    transform: scale(1);
+  }
+  50% { 
+    box-shadow: 0 0 25px rgba(59, 130, 246, 0.45), 0 0 50px rgba(6, 182, 212, 0.15);
+    transform: scale(1.03);
+  }
+}
+
+.icon-pulse {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Floating card */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.float-animation {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Fade in up on mount */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Staggered entrance for grid items */
+@keyframes staggerFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.stagger-1 { animation: staggerFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both; }
+.stagger-2 { animation: staggerFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; }
+.stagger-3 { animation: staggerFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+.stagger-4 { animation: staggerFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
+.stagger-5 { animation: staggerFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both; }
+.stagger-6 { animation: staggerFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both; }
+
+/* Shimmer / shine sweep on outputs */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    currentColor 0%,
+    rgba(255, 255, 255, 0.6) 50%,
+    currentColor 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+/* Value pop when result changes */
+@keyframes valuePop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+.value-pop {
+  animation: valuePop 0.3s ease-out;
+}
+
+/* Separator line animated */
+@keyframes separatorGlow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* Breathing border */
+@keyframes breathe-border {
+  0%, 100% { border-color: rgba(71, 85, 105, 0.2); }
+  50% { border-color: rgba(71, 85, 105, 0.4); }
+}
+
+.glass-card {
+  animation: breathe-border 8s ease-in-out infinite;
+}
+
+/* Title gradient animation */
+@keyframes titleGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animated-gradient-text {
+  background-size: 200% 200%;
+  animation: titleGradient 4s ease infinite;
+}
+
+/* Sparkle / twinkle dots */
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   SCROLLBAR
+   ══════════════════════════════════════════════════════════════════════ */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(8, 12, 24, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(71, 85, 105, 0.4);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.5);
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   SEPARATOR & BADGES
+   ══════════════════════════════════════════════════════════════════════ */
+
+.separator-gradient {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.3), rgba(6, 182, 212, 0.3), transparent);
+  animation: separatorGlow 4s ease-in-out infinite;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.badge-input {
+  background: rgba(234, 179, 8, 0.12);
+  color: #fbbf24;
+  border: 1px solid rgba(234, 179, 8, 0.18);
+}
+
+.badge-output {
+  background: rgba(16, 185, 129, 0.12);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.18);
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   BUTTON ANIMATIONS
+   ══════════════════════════════════════════════════════════════════════ */
+
+@keyframes buttonShine {
+  0% { left: -100%; }
+  100% { left: 200%; }
+}
+
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+  transition: left 0.5s;
+}
+
+.btn-shine:hover::after {
+  animation: buttonShine 0.6s ease;
 }
